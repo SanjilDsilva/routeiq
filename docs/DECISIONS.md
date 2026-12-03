@@ -16,3 +16,8 @@
 - **Choice:** Process Banking77 in-memory with `pandas` and save `train/val/test.parquet`.
 - **Alternative:** PySpark + CSV.
 - **Why:** Banking77 is 13,083 rows (~2 MB), where `pandas` runs in milliseconds without JVM/cluster overhead; Parquet preserves types, compresses well, and is the standard format if we ever scale to Spark/DuckDB.
+
+## 4. Evaluate with Macro-F1 + Confidence Calibration (Not Accuracy Alone)
+- **Choice:** Benchmark models using Accuracy, Macro-F1, and routing coverage/accuracy at confidence thresholds.
+- **Alternative:** Plain accuracy only.
+- **Why:** Banking77 has 5.3× class imbalance (`35`–`187` rows), so Macro-F1 weights rare categories equally; tracking confidence revealed the TF-IDF baseline is severely under-confident (`0.3710` mean confidence despite `84.90%` test accuracy), motivating DistilBERT + calibration in Milestone 3.
